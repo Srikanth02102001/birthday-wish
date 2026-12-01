@@ -26,14 +26,14 @@ describe("Fireworks", () => {
     expect(renderToStaticMarkup(<Fireworks active={false} onComplete={() => {}} />)).toBe("");
   });
 
-  it("shows a sustained sequence of eight fireworks and a cake-positioned name reveal", () => {
+  it("renders launch positions and a cake-positioned name reveal before delayed bursts", () => {
     const markup = renderToStaticMarkup(<Fireworks active onComplete={() => {}} />);
 
     expect(markup).toContain("MANASA99");
     expect(markup).toContain("left-1/2 top-[58%]");
     expect(markup).toContain(`birthday-name-reveal ${FIREWORKS_DURATION_MS / 1000}s`);
     expect(markup.match(/class="birthday-rocket/g)).toHaveLength(8);
-    expect(markup.match(/<svg/g)).toHaveLength(8);
+    expect(markup.match(/<svg/g)).toBeNull();
     expect(markup).toContain("birthday-name-reveal");
     expect(FIREWORKS_DURATION_MS).toBeGreaterThanOrEqual(18_000);
   });
